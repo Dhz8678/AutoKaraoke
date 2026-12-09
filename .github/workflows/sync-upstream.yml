@@ -39,7 +39,7 @@ jobs:
           # If the fork is only behind upstream, update main automatically.
           # If main has fork-specific commits, or branch protection blocks the
           # fast-forward, publish a dedicated upstream branch and open a PR.
-          if git merge-base --is-ancestor "$fork_sha" "$upstream_sha"; then
+          if git merge-base --is-ancestor "$upstream_sha" "$fork_sha"; then
             echo "Main already includes all upstream commits; skipping branch sync."
             echo "result=unchanged" >> "$GITHUB_OUTPUT"
           elif git merge-base --is-ancestor "$fork_sha" "$upstream_sha"; then
